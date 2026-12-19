@@ -38,11 +38,11 @@ export default function Register() {
         <label>Email
           <input name="email" type="email" value={form.email} onChange={onChange} required />
         </label>
-        <label>Phone (shown only to buyers later)
-          <input name="phone" value={form.phone} onChange={onChange} maxLength={20} />
+        <label>Phone (9 digits, starts with 6, example 670000000)
+          <input name="phone" value={form.phone} onChange={onChange} maxLength={12} inputMode="numeric" />
         </label>
-        <label>Password (at least 8 characters)
-          <input name="password" type="password" value={form.password} onChange={onChange} required minLength={8} autoComplete="new-password" />
+        <label>Password (at least 12 characters, with upper and lower case letters and a number)
+          <input name="password" type="password" value={form.password} onChange={onChange} required minLength={12} autoComplete="new-password" />
         </label>
         <label>Repeat password
           <input name="password_confirmation" type="password" value={form.password_confirmation} onChange={onChange} required autoComplete="new-password" />
