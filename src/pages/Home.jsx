@@ -13,14 +13,14 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/api/categories').then((r) => setCategories(r.data)).catch(() => {});
+    api.get('/api/v1/categories').then((r) => setCategories(r.data)).catch(() => {});
   }, []);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     api
-      .get('/api/listings', { params: { q: q || undefined, category_id: categoryId || undefined, page } })
+      .get('/api/v1/listings', { params: { q: q || undefined, category_id: categoryId || undefined, page } })
       .then((r) => {
         if (cancelled) return;
         setListings(r.data.data);

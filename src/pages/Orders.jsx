@@ -14,7 +14,7 @@ export default function Orders() {
 
   const load = useCallback(async () => {
     try {
-      const [o, s] = await Promise.all([api.get('/api/orders'), api.get('/api/orders/sales')]);
+      const [o, s] = await Promise.all([api.get('/api/v1/orders'), api.get('/api/v1/orders/sales')]);
       setOrders(o.data);
       setSales(s.data);
     } catch (e) {
@@ -30,7 +30,7 @@ export default function Orders() {
     setError('');
     setMessage('');
     try {
-      await api.post(`/api/orders/${order.id}/pay`);
+      await api.post(`/api/v1/orders/${order.id}/pay`);
       setMessage(`Order #${order.id} paid from your wallet. Show your pickup code to the seller.`);
       await Promise.all([load(), refresh()]);
     } catch (e) {
@@ -42,7 +42,7 @@ export default function Orders() {
     setError('');
     setMessage('');
     try {
-      await api.post(`/api/orders/${order.id}/pickup`, { code: codes[order.id] || '' });
+      await api.post(`/api/v1/orders/${order.id}/pickup`, { code: codes[order.id] || '' });
       setMessage(`Order #${order.id} completed.`);
       setCodes({ ...codes, [order.id]: '' });
       await load();

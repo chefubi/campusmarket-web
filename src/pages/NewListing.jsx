@@ -11,7 +11,7 @@ export default function NewListing() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api.get('/api/categories').then((r) => setCategories(r.data)).catch(() => {});
+    api.get('/api/v1/categories').then((r) => setCategories(r.data)).catch(() => {});
   }, []);
 
   function onChange(e) {
@@ -33,7 +33,7 @@ export default function NewListing() {
     else if (form.image_url) data.append('image_url', form.image_url);
 
     try {
-      const res = await api.post('/api/listings', data);
+      const res = await api.post('/api/v1/listings', data);
       navigate(`/listings/${res.data.id}`);
     } catch (err) {
       setError(errorMessage(err));   // the server is the judge: we show its messages
