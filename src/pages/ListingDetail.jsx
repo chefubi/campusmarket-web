@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, errorMessage, formatPrice } from '../api';
 import { useAuth } from '../AuthContext';
+import Comment from '../components/Comment';
 
 export default function ListingDetail() {
   const { id } = useParams();
@@ -17,8 +18,8 @@ export default function ListingDetail() {
   const load = useCallback(async () => {
     try {
       const [l, c] = await Promise.all([
-        api.get(`/api/listings/${id}`),
-        api.get(`/api/listings/${id}/comments`),
+        api.get(`/api/v1/listings/${id}`),
+        api.get(`/api/v1/listings/${id}/comments`),
       ]);
       setListing(l.data);
       setComments(c.data);
@@ -35,7 +36,7 @@ export default function ListingDetail() {
     setBusy(true);
     setError('');
     try {
-      await api.post('/api/orders', { listing_id: listing.id });
+      await api.post('/api/v1/orders', { listing_id: listing.id });
       navigate('/orders');
     } catch (e) {
       setError(errorMessage(e));
@@ -47,7 +48,7 @@ export default function ListingDetail() {
   async function remove() {
     if (!window.confirm('Delete this listing?')) return;
     try {
-      await api.delete(`/api/listings/${listing.id}`);
+      await api.delete(`/api/v1/listings/${listing.id}`);
       navigate('/');
     } catch (e) {
       setError(errorMessage(e));
@@ -58,7 +59,7 @@ export default function ListingDetail() {
     e.preventDefault();
     setError('');
     try {
-      await api.post(`/api/listings/${id}/comments`, { body });
+      await api.post(`/api/v1/listings/${id}/comments`, { body });
       setBody('');
       load();
     } catch (err) {
@@ -122,11 +123,7 @@ export default function ListingDetail() {
           <p className="muted">Log in to write a comment.</p>
         )}
         {comments.map((c) => (
-          <div key={c.id} className="comment">
-            <strong>{c.user?.name}</strong>
-            <span className="muted small"> · {new Date(c.created_at).toLocaleString()}</span>
-            <p>{c.body}</p>
-          </div>
+          <Comment key={c.id} comment={c} />
         ))}
       </section>
     </div>

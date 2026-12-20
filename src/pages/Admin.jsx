@@ -10,7 +10,7 @@ export default function Admin() {
 
   const load = useCallback(async () => {
     try {
-      const [o, s] = await Promise.all([api.get('/api/admin/overview'), api.get('/api/admin/security')]);
+      const [o, s] = await Promise.all([api.get('/api/v1/admin/overview'), api.get('/api/v1/admin/security')]);
       setData(o.data);
       setSecurity(s.data);
     } catch (e) {
@@ -60,10 +60,10 @@ export default function Admin() {
               <td>
                 {u.id !== me?.id && (
                   <>
-                    <button className="btn" onClick={() => act(() => api.patch(`/api/admin/users/${u.id}/role`, { role: u.role === 'admin' ? 'member' : 'admin' }))}>
+                    <button className="btn" onClick={() => act(() => api.patch(`/api/v1/admin/users/${u.id}/role`, { role: u.role === 'admin' ? 'member' : 'admin' }))}>
                       {u.role === 'admin' ? 'Make member' : 'Make admin'}
                     </button>{' '}
-                    <button className="btn" onClick={() => act(() => api.patch(`/api/admin/users/${u.id}/status`, { status: u.status === 'active' ? 'suspended' : 'active' }))}>
+                    <button className="btn" onClick={() => act(() => api.patch(`/api/v1/admin/users/${u.id}/status`, { status: u.status === 'active' ? 'suspended' : 'active' }))}>
                       {u.status === 'active' ? 'Suspend' : 'Reactivate'}
                     </button>
                   </>
@@ -84,7 +84,7 @@ export default function Admin() {
               <td>{l.type}</td>
               <td>{l.failed_count}</td>
               <td>{new Date(l.blocked_until).toLocaleTimeString()}</td>
-              <td><button className="btn" onClick={() => act(() => api.delete(`/api/admin/lockouts/${l.id}`))}>Unblock</button></td>
+              <td><button className="btn" onClick={() => act(() => api.delete(`/api/v1/admin/lockouts/${l.id}`))}>Unblock</button></td>
             </tr>
           ))}
           {security.lockouts.length === 0 && <tr><td colSpan="5" className="muted">Nobody is blocked right now.</td></tr>}

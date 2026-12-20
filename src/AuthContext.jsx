@@ -12,7 +12,7 @@ export function AuthProvider({ children }) {
   // Ask the server who we are (401 = nobody is logged in).
   const refresh = useCallback(async () => {
     try {
-      const { data } = await api.get('/api/user');
+      const { data } = await api.get('/api/v1/user');
       setUser(data);
     } catch {
       setUser(null);

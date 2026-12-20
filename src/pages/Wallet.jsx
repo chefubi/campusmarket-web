@@ -10,7 +10,7 @@ export default function Wallet() {
 
   const load = useCallback(async () => {
     try {
-      const { data } = await api.get('/api/wallet');
+      const { data } = await api.get('/api/v1/wallet');
       setWallet(data);
     } catch (e) {
       setError(errorMessage(e));
@@ -25,7 +25,7 @@ export default function Wallet() {
     e.preventDefault();
     setError('');
     try {
-      await api.post('/api/wallet/deposit', { amount: Number(amount) });
+      await api.post('/api/v1/wallet/deposit', { amount: Number(amount) });
       setAmount('');
       await Promise.all([load(), refresh()]);
     } catch (err) {
